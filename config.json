@@ -1,0 +1,26 @@
+{
+  "email": {
+    "smtpHost": "smtp.163.com",
+    "smtpPort": 465,
+    "smtpSecure": true,
+    "emailUser": "w3314987939@163.com",
+    "emailPass": "BPmwGUcnSNh4HAZJ",
+    "recipientEmail": "w3314987939@outlook.com"
+  },
+  "api": {
+    "newsApiKey": "",
+    "weatherApiKey": "c5cd517d8eb55aadadc335313e64a7b8",
+    "cityName": "HUIZHOU",
+    "countryCode": "CN"
+  },
+  "schedule": {
+    "cronExpression": "0 9,18 * * *",
+    "timezone": "Asia/Shanghai",
+    "enableScheduler": true
+  },
+  "system": {
+    "apiPort": 3000,
+    "logLevel": "info",
+    "enableFallback": true
+  }
+}

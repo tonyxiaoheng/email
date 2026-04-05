@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>早晨邮件系统 - 配置界面</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-envelope"></i> 早晨邮件系统配置界面</h1>
+            <p class="subtitle">可视化配置您的早晨邮件发送系统</p>
+        </header>
+
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-label">系统状态:</span>
+                <span id="system-status" class="status-badge offline">离线</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">最后检查:</span>
+                <span id="last-check">从未</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">日志级别:</span>
+                <span id="log-level">info</span>
+            </div>
+        </div>
+
+        <div class="config-sections">
+            <!-- 邮件配置 -->
+            <section class="config-section">
+                <h2><i class="fas fa-mail-bulk"></i> 邮件配置</h2>
+                <div class="form-group">
+                    <label for="smtp-host">SMTP服务器:</label>
+                    <input type="text" id="smtp-host" placeholder="例如: smtp.163.com">
+                </div>
+                <div class="form-group">
+                    <label for="smtp-port">SMTP端口:</label>
+                    <input type="number" id="smtp-port" value="465">
+                </div>
+                <div class="form-group">
+                    <label for="smtp-secure">安全连接:</label>
+                    <select id="smtp-secure">
+                        <option value="true">SSL/TLS</option>
+                        <option value="false">无加密</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="email-user">发件邮箱:</label>
+                    <input type="email" id="email-user" placeholder="your-email@163.com">
+                </div>
+                <div class="form-group">
+                    <label for="email-pass">邮箱密码/应用密码:</label>
+                    <input type="password" id="email-pass" placeholder="输入密码">
+                </div>
+                <div class="form-group">
+                    <label for="recipient-email">收件邮箱:</label>
+                    <input type="email" id="recipient-email" placeholder="recipient@example.com">
+                </div>
+            </section>
+
+            <!-- API配置 -->
+            <section class="config-section">
+                <h2><i class="fas fa-key"></i> API配置</h2>
+                <div class="form-group">
+                    <label for="news-api-key">NewsAPI密钥:</label>
+                    <input type="password" id="news-api-key" placeholder="输入NewsAPI密钥">
+                    <small class="help-text">免费注册: <a href="https://newsapi.org/register" target="_blank">newsapi.org/register</a></small>
+                </div>
+                <div class="form-group">
+                    <label for="weather-api-key">OpenWeatherMap密钥:</label>
+                    <input type="password" id="weather-api-key" placeholder="输入天气API密钥">
+                    <small class="help-text">免费注册: <a href="https://home.openweathermap.org/users/sign_up" target="_blank">openweathermap.org</a></small>
+                </div>
+                <div class="form-group">
+                    <label for="city-name">城市名称:</label>
+                    <input type="text" id="city-name" value="Beijing" placeholder="例如: Beijing">
+                </div>
+                <div class="form-group">
+                    <label for="country-code">国家代码:</label>
+                    <input type="text" id="country-code" value="CN" placeholder="例如: CN">
+                </div>
+            </section>
+
+            <!-- 定时任务配置 -->
+            <section class="config-section">
+                <h2><i class="fas fa-clock"></i> 定时任务配置</h2>
+                <div class="form-group">
+                    <label for="cron-expression">Cron表达式:</label>
+                    <input type="text" id="cron-expression" value="0 7 * * *" placeholder="例如: 0 7 * * * (每天7:00)">
+                    <small class="help-text">格式: 分钟 小时 日 月 星期</small>
+                </div>
+                <div class="form-group">
+                    <label for="timezone">时区:</label>
+                    <input type="text" id="timezone" value="Asia/Shanghai" placeholder="例如: Asia/Shanghai">
+                </div>
+                <div class="form-group">
+                    <label for="enable-scheduler">启用定时任务:</label>
+                    <input type="checkbox" id="enable-scheduler" checked>
+                </div>
+            </section>
+
+            <!-- 系统配置 -->
+            <section class="config-section">
+                <h2><i class="fas fa-cog"></i> 系统配置</h2>
+                <div class="form-group">
+                    <label for="api-port">API端口:</label>
+                    <input type="number" id="api-port" value="3000">
+                </div>
+                <div class="form-group">
+                    <label for="log-level-select">日志级别:</label>
+                    <select id="log-level-select">
+                        <option value="debug">Debug</option>
+                        <option value="info" selected>Info</option>
+                        <option value="warn">Warn</option>
+                        <option value="error">Error</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="enable-fallback">启用备用数据:</label>
+                    <input type="checkbox" id="enable-fallback" checked>
+                    <small class="help-text">当API失败时使用备用数据</small>
+                </div>
+            </section>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="action-buttons">
+            <button id="btn-save" class="btn btn-primary"><i class="fas fa-save"></i> 保存配置</button>
+            <button id="btn-save-local" class="btn btn-secondary"><i class="fas fa-hdd"></i> 仅保存到本地</button>
+            <button id="btn-load" class="btn btn-secondary"><i class="fas fa-folder-open"></i> 加载配置</button>
+            <button id="btn-test-email" class="btn btn-success"><i class="fas fa-paper-plane"></i> 测试邮件</button>
+            <button id="btn-test-api" class="btn btn-info"><i class="fas fa-plug"></i> 测试API</button>
+            <button id="btn-start" class="btn btn-success"><i class="fas fa-play"></i> 启动服务</button>
+            <button id="btn-stop" class="btn btn-danger"><i class="fas fa-stop"></i> 停止服务</button>
+            <button id="btn-export" class="btn btn-warning"><i class="fas fa-download"></i> 导出配置</button>
+            <button id="btn-import" class="btn btn-warning"><i class="fas fa-upload"></i> 导入配置</button>
+        </div>
+
+        <!-- 日志输出 -->
+        <div class="log-section">
+            <h2><i class="fas fa-terminal"></i> 系统日志</h2>
+            <div class="log-controls">
+                <button id="btn-clear-log" class="btn btn-small"><i class="fas fa-trash"></i> 清空日志</button>
+                <button id="btn-copy-log" class="btn btn-small"><i class="fas fa-copy"></i> 复制日志</button>
+                <button id="btn-refresh-log" class="btn btn-small"><i class="fas fa-sync"></i> 刷新日志</button>
+            </div>
+            <div class="log-output" id="log-output">
+                <div class="log-entry info">欢迎使用早晨邮件系统配置界面！</div>
+                <div class="log-entry info">请先配置您的邮件和API设置，然后点击测试按钮验证配置。</div>
+            </div>
+        </div>
+
+        <!-- 帮助信息 -->
+        <div class="help-section">
+            <h2><i class="fas fa-question-circle"></i> 帮助信息</h2>
+            <div class="help-content">
+                <h3>快速开始:</h3>
+                <ol>
+                    <li>配置您的163邮箱SMTP设置（需要开启SMTP服务和应用专用密码）</li>
+                    <li>获取NewsAPI和OpenWeatherMap的免费API密钥</li>
+                    <li>设置定时发送时间（Cron表达式）</li>
+                    <li>点击"测试邮件"和"测试API"验证配置</li>
+                    <li>点击"启动服务"开始定时发送邮件</li>
+                </ol>
+                
+                <h3>常见问题:</h3>
+                <ul>
+                    <li><strong>163邮箱配置:</strong> 需要登录163邮箱，开启SMTP服务，并创建应用专用密码</li>
+                    <li><strong>API密钥:</strong> NewsAPI和OpenWeatherMap都提供免费套餐，足够日常使用</li>
+                    <li><strong>Cron表达式:</strong> 使用在线工具如crontab.guru生成表达式</li>
+                    <li><strong>时区:</strong> 确保时区设置正确，系统使用Asia/Shanghai作为默认时区</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>早晨邮件系统 v1.0 &copy; 2024 | 技术支持: <a href="mailto:support@example.com">联系支持</a></p>
+            <p class="footer-note">此界面为可视化配置工具，后端服务基于Node.js构建</p>
+        </footer>
+    </div>
+
+    <!-- 模态框 -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title">标题</h2>
+            <div id="modal-body">内容</div>
+            <div class="modal-actions">
+                <button id="modal-confirm" class="btn btn-primary">确认</button>
+                <button id="modal-cancel" class="btn btn-secondary">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
